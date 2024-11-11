@@ -6,20 +6,34 @@
 /*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/02 08:25:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2024/11/02 11:13:19 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2024/11/11 11:18:22 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <stdio.h>
 
-void	print_buffer_size(void)
+void	print_buffer_size(int fd)
 {
+	void	*p;
+
+	p = malloc(sizeof(char) * BUFFER_SIZE);
 	printf("%d\n", BUFFER_SIZE);
+	printf("read = %zd", read(fd, p, BUFFER_SIZE));
+	printf("read = %zd", read(fd, p, BUFFER_SIZE));
+	printf("read = %zd", read(fd, p, BUFFER_SIZE));
+	printf("read = %zd", read(fd, p, BUFFER_SIZE));
+	printf("read = %zd", read(fd, p, BUFFER_SIZE));
 }
 
-int	main(void)
+int	main(int argc, char **argv)
 {
-	print_buffer_size();
+	int	fd;
+
+	if (argc > 1)
+	{
+		fd = open(argv[1], O_RDONLY);
+		print_buffer_size(fd);
+	}
 	return (0);
 }
