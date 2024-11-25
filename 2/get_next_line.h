@@ -17,9 +17,13 @@
 # include <fcntl.h>	
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 1
+#  define BUFFER_SIZE 1000
 # endif
 
 char	*get_next_line(int fd);
+int		find_newline(char *s);
+size_t	ft_strlen(const char *s);
+char	*ft_fill_new_buffer(size_t len, char *rest, char *str, char *buffer);
+ssize_t	ft_read(char **adr_str, char *rest, int fd);
 
 #endif
