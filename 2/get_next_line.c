@@ -1,43 +1,6 @@
-// second essai UwU :)
 
 #include "get_next_line.h"
 #include <stdio.h>
-
-// char	*text_left(char **adr_str)
-// {
-// 	char	rest2[BUFFER_SIZE];
-// 	char	*line;
-// 	int		i;
-// 	char	*s;
-// 	int		j;
-
-// 	s = *adr_str;
-// 	i = 0;
-// 	while (s[i] != '\n' && s[i] != '\0')
-// 		i++;
-// 	line = malloc(sizeof(char) * i + 2);
-// 	if (!line)
-// 		return (NULL);
-// 	i = 0;
-// 	while (s[i] != '\n' && s[i] != '\0')
-// 	{
-// 		line[i] = s[i];
-// 		i++;
-// 	}
-// 	if (s[i] == '\n')
-// 	{
-// 		line[i] = s[i];
-// 		i++;
-// 	}
-// 	line[i + 1] = '\0';
-// 	printf("line = %s\n", line);
-// 	j = 0;
-// 	while (s[i] != '\0')
-// 		rest2[j++] = s[i++];
-// 	rest2[j] = '\0';
-// 	printf("rest2 = %s\n", rest2);
-// 	return (NULL);
-// }
 
 char	*get_next_line(int fd)
 {
@@ -45,29 +8,33 @@ char	*get_next_line(int fd)
 	char		*str_buffer;
 	ssize_t		nbytes_read;
 	static char	rest[BUFFER_SIZE];
-
-	str_buffer = malloc(1);
+	int			i;
+// c strdup non ?
+	i = 0;
+	str_buffer = malloc(sizeof(char) * (ft_strlen(rest) + 1));
 	if (!str_buffer)
 		return (NULL);
-	str_buffer[0] = '\0';
+	while (rest[i] != '\0')
+	{
+		str_buffer[i] = rest[i];
+		i++;
+	}
+	str_buffer[i] = '\0';
 	adr_str = &str_buffer;
 	nbytes_read = BUFFER_SIZE;
 	int	count;
 	count = 0;
-//	printf("nbytes_read = %ld, *adr_str=%s, rest = %s.\n", nbytes_read, *adr_str, rest);
 	while (nbytes_read == BUFFER_SIZE && (find_newline(*adr_str) == 0))
 	{
-		nbytes_read = ft_read(adr_str, rest, fd);
+		nbytes_read = ft_read(adr_str, fd);
 		count++;
 	}
-	if (nbytes_read == -1 || nbytes_read == 0)
-	{ls
+	if (nbytes_read == -1 || (nbytes_read == 0 && *adr_str[0] == '\0'))
+	{
 		free(*adr_str);
 		return (NULL);
 	}
-//	printf("nbytes_read = %ld, *adr_str=%s, rest = %s.\n", nbytes_read, *adr_str, rest);
 	char	*line;
-	int		i;
 	int		j;
 	i = 0;
 	while (str_buffer[i] != '\n' && str_buffer[i] != '\0')
@@ -92,9 +59,7 @@ char	*get_next_line(int fd)
 		rest[j++] = str_buffer[i++];
 	rest[j] = '\0';
 	free(*adr_str);
-	adr_str = &line; 
-//	printf("nbytes_read = %ld, *adr_str=%s, rest = %s.\n", nbytes_read, *adr_str, rest);
-//	printf("rest = %s\n", rest);
+	adr_str = &line;
 	return (*adr_str);
 }
 

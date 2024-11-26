@@ -1,7 +1,7 @@
 #include "get_next_line.h"
 #include <stdio.h>
 
-char	*ft_fill_new_buffer(size_t len, char *rest, char *str, char *buffer)
+char	*ft_fill_new_buffer(size_t len, char *str, char *buffer)
 {
 	char	*new_str;
 	size_t	i;
@@ -10,9 +10,6 @@ char	*ft_fill_new_buffer(size_t len, char *rest, char *str, char *buffer)
 	i = 0;
 	j = 0;
 	new_str = malloc(sizeof(char) * (len + 1));
-	while (rest[i] != '\0')
-		new_str[j++] = rest[i++];
-	rest[0] = '\0';
 	i = 0;
 	while (str[i] != '\0')
 		new_str[j++] = str[i++];
