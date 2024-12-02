@@ -8,17 +8,18 @@ int	main(int argc, char **argv)
 
 	string = "";
 	if (argc > 1)
-	{
 		fd = open(argv[1], O_RDONLY);
-		while (string != NULL)
-		{
-			string = get_next_line(fd);
-			printf("line = %s", string);
-			free(string);
-		}
-	}
 	else
-		printf("no pathname\n");
-	close(fd);
+		fd = 47;
+	while (string != NULL)
+	{
+		string = get_next_line(fd);
+		printf("line = %s\n", string);
+		free(string);
+	}
+	// else
+	// 	printf("no pathname\n");
+	if (fd > 0)
+		close(fd);
 	return (0);
 }

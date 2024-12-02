@@ -17,7 +17,7 @@
 # include <fcntl.h>	
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 9999
+#  define BUFFER_SIZE 1024
 # endif
 
 char	*get_next_line(int fd);
